@@ -225,8 +225,8 @@ in
         "${mod}+bracketright" = "exec playerctl next";
 
         # Brightness
-        "XF86MonBrightnessUp"   = "exec swayosd-client --brightness raise 1";
-        "XF86MonBrightnessDown" = "exec swayosd-client --brightness lower 1";
+        "XF86MonBrightnessUp"   = "exec swayosd-client --brightness raise";
+        "XF86MonBrightnessDown" = "exec swayosd-client --brightness lower";
         # "XF86MonBrightnessUp"   = "exec brightnessctl set +2%";
         # "XF86MonBrightnessDown" = "exec brightnessctl set 2%-";
 
