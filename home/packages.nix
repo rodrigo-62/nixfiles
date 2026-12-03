@@ -123,10 +123,8 @@ in
     unstable.yt-dlp  # stable 25.11 is EOL; yt-dlp must stay current for YouTube
         
     # obsidian
-    (obsidian.override {
-      # Electron 37 while nixpkgs has it; Electron 40 (blank built-in PDF viewer) once it's removed.
-      electron_40 = let e = builtins.tryEval electron_37; in if e.success then e.value else electron_40;
-    })
+    # 26.11 removed electron_37/40, so the old PDF-viewer override is gone; obsidian now uses Electron 45.
+    obsidian
     sherlock
     exiftool
     mat2
@@ -169,7 +167,7 @@ in
     assetfinder
     httprobe
     dnsx
-    httpx
+    (pkgs.lib.hiPrio httpx)  # ProjectDiscovery httpx; python env also ships a `httpx` CLI
     # gobuster
     # kiterunner
     openssl
