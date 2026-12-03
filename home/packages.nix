@@ -122,9 +122,8 @@ in
     ytfzf
     unstable.yt-dlp  # stable 25.11 is EOL; yt-dlp must stay current for YouTube
         
-    # obsidian
-    # 26.11 removed electron_37/40, so the old PDF-viewer override is gone; obsidian now uses Electron 45.
-    obsidian
+    # Obsidian 1.15.1 crashes on Electron 44/45; its official release uses 43.
+    (obsidian.override { electron = pkgs.electron_43; })
     sherlock
     exiftool
     mat2
