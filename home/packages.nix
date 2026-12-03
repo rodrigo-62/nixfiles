@@ -244,4 +244,10 @@ in
     };
   };
 
+  xdg.desktopEntries.cardinal = {
+    name = "Cardinal";
+    exec = "pw-jack Cardinal";
+    categories = [ "AudioVideo" "Audio" ];
+  };
+
 }
