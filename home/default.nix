@@ -2,12 +2,19 @@
 
 let
   # kanshi runs separate exec entries in no fixed order, so place workspaces
-  # from a single script. The last one listed ends up focused.
-  placeWorkspaces = places: "${pkgs.writeShellScript "place-workspaces" (
-    lib.concatMapStringsSep "\n" ({ workspace, output }:
+  # from a single script, then go back to the workspaces that were on screen
+  # (focused one last). This also runs on every sway reload.
+  placeWorkspaces = places: "${pkgs.writeShellScript "place-workspaces" ''
+    restore=$(${pkgs.sway}/bin/swaymsg -t get_workspaces | ${pkgs.jq}/bin/jq -r '
+      map(select(.focused or (.visible and (.focus | length > 0)))) | sort_by(.focused)
+      | map("focus output \(.output); workspace --no-auto-back-and-forth \"\(.name)\"") | join("; ")')
+
+    ${lib.concatMapStringsSep "\n" ({ workspace, output }:
       "${pkgs.sway}/bin/swaymsg 'workspace ${workspace}, move workspace to output ${output}, focus output ${output}, workspace ${workspace}'"
-    ) places
-  )}";
+    ) places}
+
+    [ -z "$restore" ] || ${pkgs.sway}/bin/swaymsg "$restore"
+  ''}";
 in
 {
   imports = [
@@ -41,10 +48,6 @@ in
   };
 
   home.stateVersion = "25.11";
-
-  systemd.user.tmpfiles.rules = [
-    "e %h/Downloads - - - 14d"
-  ];
 
   wayland.windowManager.sway.config.input = {
     "type:tablet_tool" = {
