@@ -3,13 +3,13 @@
 BASE_DIR="/home/parrhasius/scripts"
 
 declare -a ALLOWED=(
-    "$BASE_DIR/encrypt_md"
-    "$BASE_DIR/decrypt_md"
+    "$BASE_DIR/md-lock/encrypt.py"
+    "$BASE_DIR/md-lock/decrypt.py"
     "$BASE_DIR/speed-reading"
     "$BASE_DIR/writing-tools/bebop-text/src"
 )
 
-# Build menu from the whitelist, showing only the folder name
+# Build menu from the whitelist, without the base folder
 MENU=$(printf "%s\n" "${ALLOWED[@]}" | sed "s|$BASE_DIR/||")
 
 SEL=$(echo "$MENU" | rofi -dmenu -i -p "Run Script" \
@@ -22,8 +22,14 @@ TARGET="$BASE_DIR/$SEL"
 
 # Verify the resolved path is exactly one of the allowed entries
 if [[ ! " ${ALLOWED[*]} " =~ " $TARGET " ]]; then
-    notify-send "Error" "Blocked: '$TARGET' is not an allowed script directory."
+    notify-send "Error" "Blocked: '$TARGET' is not an allowed script."
     exit 1
+fi
+
+# Python scripts run directly (ignoring Python settings from the environment),
+# and the window only stays open if something went wrong
+if [[ "$TARGET" == *.py ]]; then
+    exec foot --app-id=foot-launcher bash -c "python3 -EsB '$TARGET' || { echo; read -p 'Press Enter to close…' -r; }"
 fi
 
 if [ ! -f "$TARGET/shell.nix" ]; then
