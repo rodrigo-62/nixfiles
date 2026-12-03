@@ -194,6 +194,8 @@
   services.blueman.enable  = true;
 
   security.rtkit.enable = true;
+  services.upower.enable = true; # battery level for WirePlumber etc.
+
   services.pipewire = {
     enable             = true;
     jack.enable        = true;

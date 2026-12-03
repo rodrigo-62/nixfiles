@@ -76,7 +76,7 @@ in
     playerctl
     bibata-cursors
     swayosd
-    swww
+    awww
     wl-screenrec
 
     neovim

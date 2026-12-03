@@ -17,7 +17,7 @@ if [ -z "$SEL" ]; then
     exit 0
 fi
 
-swww img "$SEL" \
+awww img "$SEL" \
     --transition-type grow \
     --transition-pos 0.40677,0.6117 \
     --transition-step 240 \

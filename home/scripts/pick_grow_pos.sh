@@ -17,4 +17,4 @@ NORM_Y=$(jq -n "1 - ($Y / $HEIGHT)")
 
 echo "Normalized Coordinates: $NORM_X,$NORM_Y"
 echo "--------------------------------------"
-echo "swww img <image> --transition-pos $NORM_X,$NORM_Y"
+echo "awww img <image> --transition-pos $NORM_X,$NORM_Y"

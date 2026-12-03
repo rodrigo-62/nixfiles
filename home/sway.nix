@@ -272,8 +272,8 @@ in
           '';
         }
         { command = "swaymsg workspace 1"; }
-        { command = "swww-daemon --format xrgb"; }
-        { command = "sleep 1 && swww img ${wallpaper} --transition-type none"; always = true; }
+        { command = "awww-daemon"; }
+        { command = "sleep 1 && awww img ${wallpaper} --transition-type none"; always = true; }
         { command = "wl-paste --type text --watch cliphist store"; }
         { command = "wl-paste --type image --watch cliphist store"; }
         # { command = "wlsunset -t 5600 -T 6500 -l 41.15 -L -8.61"; }

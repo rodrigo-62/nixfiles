@@ -70,7 +70,7 @@
         pad = "10x10";
       };
 
-      colors = {
+      colors-dark = {
         alpha = 0.7;
         background = "000000";
         foreground = "c7ccd1";
