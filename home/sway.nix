@@ -6,20 +6,6 @@ let
   wallpapers_path = ./wallpapers;
   scripts_path = ./scripts;
 
-  c = {
-    darkblue    = "#08052b";
-    lightblue   = "#485e7f";
-    urgentred   = "#824867";
-    white       = "#fcfcfa";
-    black       = "#1d1b1d";
-    purple      = "#c388aa";
-    darkgrey    = "#3C393D";
-    grey        = "#b0b5bd";
-    midgrey     = "#413F41";
-    mediumgrey  = "#8b8b8b";
-    yellowbrown = "#8b5b65";
-  };
-
   smart_resize = pkgs.writeShellScriptBin "sway-smart-resize" ''
     case $1 in
       left)  swaymsg resize grow left 30 px  || swaymsg resize shrink right 30 px ;;      

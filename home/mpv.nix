@@ -22,11 +22,10 @@
       "WHEEL_UP" = "add volume 5";
       "WHEEL_DOWN" = "add volume -5";
       "c" = "run wl-copy \"\${path}\"; show-text \"Copied: \${path}\"";
-      "C" = "script-binding crop";
     };
   };
 
-  # delete cache older than 7 days
+  # delete cache older than 3 days
   systemd.user.tmpfiles.rules = [
     "d %h/.cache/mpv/watch-later 0755 - - 3d"
   ];

@@ -52,7 +52,6 @@ in
       font = "DM Sans 16";
       
       selection-clipboard = "clipboard";
-      sandbox             = "strict";
       
       recolor            = true;      # start in dark mode by default
       recolor-darkcolor  = "#dddcde"; # text

@@ -1,5 +1,14 @@
 { config, pkgs, lib, inputs, ... }:
 
+let
+  # kanshi runs separate exec entries in no fixed order, so place workspaces
+  # from a single script. The last one listed ends up focused.
+  placeWorkspaces = places: "${pkgs.writeShellScript "place-workspaces" (
+    lib.concatMapStringsSep "\n" ({ workspace, output }:
+      "${pkgs.sway}/bin/swaymsg 'workspace ${workspace}, move workspace to output ${output}, focus output ${output}, workspace ${workspace}'"
+    ) places
+  )}";
+in
 {
   imports = [
     ./packages.nix
@@ -29,12 +38,6 @@
     package = pkgs.bibata-cursors;
     size    = 24;
     gtk.enable = true;
-  };
-
-  home.sessionVariables = {
-    EDITOR             = "hx";
-    NIXOS_OZONE_WL     = "1";
-    MOZ_ENABLE_WAYLAND = "1";
   };
 
   home.stateVersion = "25.11";
@@ -80,10 +83,10 @@
           { criteria = "eDP-1";    position = "0,1080"; }
           { criteria = "DP-1";     position = "1920,1080"; }
         ];
-        profile.exec = [
-          "${pkgs.sway}/bin/swaymsg workspace 1, move workspace to output HDMI-A-1, focus output HDMI-A-1, workspace 1"
-          "${pkgs.sway}/bin/swaymsg workspace 2, move workspace to output eDP-1, focus output eDP-1, workspace 2"
-          "${pkgs.sway}/bin/swaymsg workspace 10, move workspace to output DP-1, focus output DP-1, workspace 10"
+        profile.exec = placeWorkspaces [
+          { workspace = "2";  output = "eDP-1"; }
+          { workspace = "10"; output = "DP-1"; }
+          { workspace = "1";  output = "HDMI-A-1"; }
         ];
       }
       {
@@ -92,9 +95,9 @@
           { criteria = "eDP-1"; position = "0,0"; }
           { criteria = "DP-1";  position = "1920,0"; }
         ];
-        profile.exec = [
-          "${pkgs.sway}/bin/swaymsg workspace 10, move workspace to output DP-1, focus output DP-1, workspace 10"
-          "${pkgs.sway}/bin/swaymsg workspace 1, move workspace to output eDP-1, focus output eDP-1, workspace 1"
+        profile.exec = placeWorkspaces [
+          { workspace = "10"; output = "DP-1"; }
+          { workspace = "1";  output = "eDP-1"; }
         ];
       }
       {
@@ -103,9 +106,9 @@
           { criteria = "HDMI-A-1"; position = "0,0"; }
           { criteria = "eDP-1";    position = "0,1080"; }
         ];
-        profile.exec = [
-          "${pkgs.sway}/bin/swaymsg workspace 2, move workspace to output eDP-1, focus output eDP-1, workspace 2"
-          "${pkgs.sway}/bin/swaymsg workspace 1, move workspace to output HDMI-A-1, focus output HDMI-A-1, workspace 1"
+        profile.exec = placeWorkspaces [
+          { workspace = "2"; output = "eDP-1"; }
+          { workspace = "1"; output = "HDMI-A-1"; }
         ];
       }
       {
@@ -113,8 +116,8 @@
         profile.outputs = [
           { criteria = "eDP-1"; position = "0,0"; }
         ];
-        profile.exec = [
-          "${pkgs.sway}/bin/swaymsg workspace 1, move workspace to output eDP-1, focus output eDP-1, workspace 1"
+        profile.exec = placeWorkspaces [
+          { workspace = "1"; output = "eDP-1"; }
         ];
       }
     ];

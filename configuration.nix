@@ -19,6 +19,8 @@
   networking.networkmanager.enable      = true;
   networking.firewall.trustedInterfaces = [ "virbr0" "virbr1" "virbr2" ];
 
+  # defines EDUROAM_IDENTITY and EDUROAM_PASSWORD; kept out of the repo (root-owned, mode 600)
+  networking.networkmanager.ensureProfiles.environmentFiles = [ "/etc/nixos/eduroam.env" ];
   networking.networkmanager.ensureProfiles.profiles.eduroam = {
     connection = {
       id = "eduroam";
@@ -34,7 +36,8 @@
     "802-1x" = {
       eap = "ttls";
       phase2-auth = "pap";
-      identity = "up202504675@fba.up.pt";
+      identity = "$EDUROAM_IDENTITY";
+      password = "$EDUROAM_PASSWORD";
       ca-cert = "${./utils/eduroam-ca.pem}";
       domain-suffix-match = "radius.up.pt";
     };
@@ -65,16 +68,13 @@
   users.users.parrhasius = {
     isNormalUser = true;
     description  = "Parrhasius";
-    extraGroups  = [ "networkmanager" "wheel" "wireshark" "docker" "libvirtd" "storage" "dialout" "kvm" "audio" "uinput" "vboxusers" ];
+    extraGroups  = [ "networkmanager" "wheel" "wireshark" "libvirtd" "dialout" "kvm" "audio" "uinput" "vboxusers" ];
     shell        = pkgs.zsh;
   };
 
   # Nix
   nixpkgs.config.allowUnfree         = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  system.autoUpgrade.enable = true;
-  system.autoUpgrade.dates = "weekly";
 
   nix.gc = {
     automatic = true;
@@ -113,11 +113,10 @@
     wget
   ];
 
-  nixpkgs.config.allowInsecurePredicate = pkg:
-  lib.getName pkg == "electron" && lib.versions.major (lib.getVersion pkg) == "37";
-
   programs.dconf.enable = true;
   services.gnome.evolution-data-server.enable = true;
+  services.gnome.gnome-keyring.enable = true;  # password storage and graphical GPG prompts
+  services.gnome.gcr-ssh-agent.enable = false; # home-manager already runs ssh-agent
 
   programs.firejail.enable = true;
   programs.localsend.enable = true;
@@ -186,7 +185,11 @@
   };
 
   environment.sessionVariables = {
-    LIBVA_DRIVER_NAME = "iHD"; 
+    LIBVA_DRIVER_NAME  = "iHD";
+    # set here rather than in home-manager so sway and the apps it launches see them
+    EDITOR             = "hx";
+    NIXOS_OZONE_WL     = "1";
+    MOZ_ENABLE_WAYLAND = "1";
   };
 
   # Services
@@ -264,20 +267,11 @@
   # Login manager
   services.greetd = {
     enable = true;
+    useTextGreeter = true; # keeps boot logs off the login screen
     settings.default_session = {
       command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd sway";
       user    = "greeter";
     };
-  };
-
-  systemd.services.greetd.serviceConfig = {
-    Type             = "idle";
-    StandardInput    = "tty";
-    StandardOutput   = "tty";
-    StandardError    = "journal";
-    TTYReset         = true;
-    TTYHangup        = true;
-    TTYVTDisallocate = true;
   };
 
   system.stateVersion = "25.11";

@@ -65,6 +65,8 @@
       histoff = "fc -p /dev/null 1000 0";
       histon  = "fc -P";      
       
+      zathura = "zathura-sandbox";
+
       conf = "cd ~/.nixfiles && ls";
     };
 

@@ -7,6 +7,8 @@ in
   programs.swaylock = {
     enable   = true;
     settings = {
+      daemonize = true; # return once locked, so swayidle -w doesn't block until unlock
+
       image = ./wallpapers/lockimage.png;
       scaling = "fill";
 

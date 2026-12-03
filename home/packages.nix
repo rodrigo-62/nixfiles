@@ -146,7 +146,7 @@ in
     caligula 
 
     ytfzf
-    unstable.yt-dlp  # stable 25.11 is EOL; yt-dlp must stay current for YouTube
+    unstable.yt-dlp  # must stay current for YouTube
         
     # Obsidian 1.15.1 crashes on Electron 44/45; its official release uses 43.
     (obsidian.override { electron = pkgs.electron_43; })

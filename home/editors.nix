@@ -71,11 +71,19 @@
         {
           name = "javascript";
           auto-format = true;
+          formatter = {
+            command = "biome";
+            args = [ "format" "--stdin-file-path=file.js" ];
+          };
           language-servers = [ "typescript-language-server" "biome" ];
         }
         {
           name = "typescript";
           auto-format = true;
+          formatter = {
+            command = "biome";
+            args = [ "format" "--stdin-file-path=file.ts" ];
+          };
           language-servers = [ "typescript-language-server" "biome" ];
         }
         {
