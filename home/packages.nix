@@ -174,6 +174,7 @@ in
     graillon         # autotune
     openutau         # vocaloid-style singing
     demucs           # split songs into stems
+    cardinal # modular synth
     # ratatouille-lv2 # guitar amp simulator
     # sfizz
     # hydrogen
