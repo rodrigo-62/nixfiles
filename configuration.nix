@@ -124,7 +124,7 @@
 
   programs.thunar = {
     enable = true;
-    plugins = with pkgs.xfce; [
+    plugins = with pkgs; [
       thunar-archive-plugin
       thunar-volman
     ];
@@ -198,7 +198,6 @@
 
   services.pipewire = {
     enable             = true;
-    jack.enable        = true;
     alsa.enable        = true;
     alsa.support32Bit  = true;
     pulse.enable       = true;

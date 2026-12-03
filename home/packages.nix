@@ -129,7 +129,7 @@ in
     exiftool
     mat2
 
-    protonvpn-gui
+    proton-vpn
     firefox # (wrapFirejail "firefox" firefox "")
     vesktop
     calibre
@@ -137,7 +137,8 @@ in
     termdown
     lorien
     
-    reaper
+    (reaper.override { jackLibrary = pipewire.jack; }) # JACK through PipeWire
+    pipewire.jack # pw-jack, to run other JACK apps
     qpwgraph
     # sfizz
     # hydrogen

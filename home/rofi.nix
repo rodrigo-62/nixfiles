@@ -5,7 +5,7 @@
     enable  = true;
     package = pkgs.rofi;
 
-    font = "DM Sans";
+    settings.font = "DM Sans";
     theme = ./rofi/deep-purple.rasi;
   };
 

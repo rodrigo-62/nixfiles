@@ -1,9 +1,8 @@
 { pkgs, inputs, ... }:
 
 {
-  programs.vscode = {
-    enable  = true;
-    package = pkgs.vscodium;
+  programs.vscodium = {
+    enable = true;
 
     profiles.default = {
       # extensions = [

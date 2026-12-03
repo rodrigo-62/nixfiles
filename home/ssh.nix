@@ -5,24 +5,24 @@
     enable = true;
     enableDefaultConfig = false; 
 
-    matchBlocks = {
+    settings = {
       "github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/id_ed25519";
-        identitiesOnly = true;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519";
+        IdentitiesOnly = true;
       };
 
       "github.com-old" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/id_ed25519_old";
-        identitiesOnly = true;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519_old";
+        IdentitiesOnly = true;
       };
 
       "*" = {
          # global defaults here
-         addKeysToAgent = "yes";
+         AddKeysToAgent = "yes";
       };
 
     };
