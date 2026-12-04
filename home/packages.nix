@@ -241,6 +241,12 @@ in
     enable = true;
     defaultApplications = {
       "application/pdf" = [ "firefox.desktop" ]; # [ "org.pwmt.zathura.desktop" ];
+
+      # default browser
+      "x-scheme-handler/http"  = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
+      "text/html"              = [ "firefox.desktop" ];
+      "application/xhtml+xml"  = [ "firefox.desktop" ];
     };
   };
 
