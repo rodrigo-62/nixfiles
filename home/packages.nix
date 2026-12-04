@@ -117,6 +117,7 @@ in
     duf
     hyprpicker
     cliphist
+    rsgain
     cmus
     udiskie
     imv
