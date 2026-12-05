@@ -15,6 +15,13 @@ in
     font=Inter 10
     default-timeout=5000
     anchor=top-right
+
+    # mod+n: pause notifications, except critical ones (like low battery)
+    [mode=do-not-disturb]
+    invisible=1
+
+    [mode=do-not-disturb urgency=critical]
+    invisible=0
   '';
 
   # cmus colour scheme

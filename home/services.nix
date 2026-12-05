@@ -53,6 +53,33 @@
     components = [ "secrets" ];
   };
 
+  # Low battery: a notification at 15%, and one that stays on screen at 5%
+  systemd.user.services.battery-warning = {
+    Unit = {
+      Description = "Low battery notifications";
+      PartOf      = [ "graphical-session.target" ];
+      After       = [ "graphical-session.target" ];
+    };
+    Service.ExecStart = pkgs.writeShellScript "battery-warning" ''
+      battery=''${BATTERY:-/sys/class/power_supply/BAT0}
+      warned=100
+      while sleep ''${INTERVAL:-60}; do
+        read -r status < "$battery/status"
+        read -r level < "$battery/capacity"
+        if [ "$status" != Discharging ]; then
+          warned=100
+        elif [ "$level" -le 5 ] && [ "$warned" -gt 5 ]; then
+          warned=5
+          ${pkgs.libnotify}/bin/notify-send -u critical "Battery at $level%" "Plug in the charger."
+        elif [ "$level" -le 15 ] && [ "$warned" -gt 15 ]; then
+          warned=15
+          ${pkgs.libnotify}/bin/notify-send "Battery at $level%"
+        fi
+      done
+    '';
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   services.udiskie = {
     enable = true;
     tray = "never";

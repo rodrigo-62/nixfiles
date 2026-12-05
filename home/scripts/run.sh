@@ -10,13 +10,24 @@ declare -a ALLOWED=(
 )
 
 # Build menu from the whitelist, without the base folder
-MENU=$(printf "%s\n" "${ALLOWED[@]}" | sed "s|$BASE_DIR/||")
+MENU=$(printf "%s\n" "${ALLOWED[@]}" | sed "s|$BASE_DIR/||"; echo "keybindings")
 
 SEL=$(echo "$MENU" | rofi -dmenu -i -p "Run Script" \
     -theme-str 'window { width: 30%; padding: 15px; }' \
     -theme-str 'listview { columns: 1; lines: 10; scrollbar: false; }')
 
 [ -z "$SEL" ] && exit 0
+
+# Not a script: list the keyboard shortcuts from the sway config (searchable)
+if [ "$SEL" = "keybindings" ]; then
+    sed -n 's/^bindsym //p' "$HOME/.config/sway/config" |
+        sed -E 's#/nix/store/[^/ ]+/(bin/)?##g; s/^Mod4\+/Super+/; s/^Mod1\+/Alt+/' |
+        awk '{ key = $1; $1 = ""; sub(/^ (exec )?/, ""); printf "%-24s %s\n", key, $0 }' |
+        rofi -dmenu -i -no-custom -p "Keybindings" \
+            -theme-str 'window { width: 60%; } listview { columns: 1; lines: 18; scrollbar: false; }' \
+            -theme-str 'element-text { font: "FiraCode Nerd Font Mono 11"; }' > /dev/null
+    exit 0
+fi
 
 TARGET="$BASE_DIR/$SEL"
 

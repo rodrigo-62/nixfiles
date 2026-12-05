@@ -4,6 +4,7 @@
   programs.rofi = {
     enable  = true;
     package = pkgs.rofi;
+    plugins = [ pkgs.rofi-calc ]; # mod+c
 
     settings.font = "DM Sans";
     theme = ./rofi/deep-purple.rasi;

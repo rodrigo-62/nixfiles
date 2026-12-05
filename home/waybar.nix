@@ -4,11 +4,11 @@ let
   t = import ./theme.nix;
 
   powerMenuScript = pkgs.writeShellScript "rofi-power-menu" ''
-    entries="   Shutdown\n   Reboot\n   Suspend"
+    entries="   Shutdown\n   Reboot\n   Suspend\n   Lock\n   Log out"
     
     theme_overrides='
       window { width: 270px; }
-      listview { lines: 3; columns: 1; scrollbar: false; spacing: 6px; }
+      listview { lines: 5; columns: 1; scrollbar: false; spacing: 6px; }
       element { padding: 8px 12px; }
     '
     
@@ -18,7 +18,17 @@ let
       "   Shutdown") exec systemctl poweroff;;
       "   Reboot") exec systemctl reboot;;
       "   Suspend") exec systemctl suspend;;
+      "   Lock") exec swaylock;;
+      "   Log out") exec swaymsg exit;;
     esac
+  '';
+
+  # "rec" while recording the screen (mod+Shift+r), "mirror" while mirroring (mod+m)
+  activityStatus = pkgs.writeShellScript "waybar-activity" ''
+    words=()
+    ${pkgs.procps}/bin/pgrep -x wl-screenrec > /dev/null && words+=(rec)
+    ${pkgs.procps}/bin/pgrep -x wl-mirror > /dev/null && words+=(mirror)
+    echo "''${words[*]}"
   '';
 
   cmusNowPlaying = pkgs.writeShellScript "waybar-cmus" ''
@@ -101,8 +111,14 @@ in
         modules-left   = [ "sway/workspaces" ];
         modules-center = [];
         modules-right  = [
-          "custom/cmus" "cpu" "memory" "pulseaudio" "battery" "clock" "custom/power"
+          "custom/activity" "custom/cmus" "cpu" "memory" "pulseaudio" "battery" "clock" "custom/power"
         ];
+
+        "custom/activity" = {
+          exec     = "${activityStatus}";
+          interval = 2;
+          tooltip  = false;
+        };
 
         "sway/workspaces" = {
           disable-scroll = true;
@@ -253,6 +269,12 @@ in
         color:       @fg;
         font-family: "FiraCode Nerd Font", "FiraCode Nerd Font Mono", "Inter";
         font-size:   15px;
+      }
+
+      #custom-activity {
+        padding:   1px 7px 0px 7px;
+        font-size: 13px;
+        color:     @urgent;
       }
 
       #custom-cmus {

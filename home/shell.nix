@@ -1,6 +1,11 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, ... }:
 
 {
+  imports = [ inputs.nix-index-database.homeModules.nix-index ];
+
+  # typing a missing command says which package has it
+  programs.nix-index.enable = true;
+
   home.file.".p10k.zsh".source = ./.p10k.zsh;
 
   programs.zsh = {
@@ -50,10 +55,10 @@
       # ll  = "eza -lah --icons --git";
       # cat = "bat";
 
-      nrs   = "sudo nixos-rebuild switch --flake ~/.nixfiles#nixos";      
-      nrsu  = "sudo nix flake update nixpkgs --flake ~/.nixfiles && sudo nixos-rebuild switch --flake ~/.nixfiles#nixos";
-      nrsua = "sudo nix flake update --flake ~/.nixfiles && sudo nixos-rebuild switch --flake ~/.nixfiles#nixos";
-      nrst  = "sudo nixos-rebuild switch --flake ~/.nixfiles#nixos --show-trace -L -v";
+      nrs   = "nh os switch";              # rebuild
+      nrsu  = "nh os switch -U nixpkgs";   # update nixpkgs, then rebuild
+      nrsua = "nh os switch -u";           # update everything, then rebuild
+      nrst  = "nh os switch -t -L";        # rebuild, with full error traces and build logs
 
       nsv  = "nix-store --verify --check-contents";
       nso = "nix-store --optimise";

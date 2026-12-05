@@ -72,6 +72,10 @@
 
   # Nix
   nixpkgs.config.allowUnfree         = true;
+  programs.nh = {
+    enable = true;                             # rebuilds that list what changed (see the nrs aliases)
+    flake  = "/home/parrhasius/.nixfiles";
+  };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   nix.gc = {

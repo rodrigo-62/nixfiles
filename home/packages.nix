@@ -40,6 +40,7 @@ in
 {
   home.packages = with pkgs; [
     pythonScriptsEnv
+    (tesseract.override { enableLanguages = [ "por" "eng" ]; }) # text recognition (mod+Print)
 
     autenticacao-gov-plugin
     pcsc-tools
