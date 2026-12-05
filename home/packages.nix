@@ -104,6 +104,7 @@ in
     swayosd
     awww
     wl-screenrec
+    wl-mirror
 
     neovim
     vim

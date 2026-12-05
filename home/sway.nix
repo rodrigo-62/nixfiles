@@ -51,6 +51,11 @@ in
             criteria = { title = "Picture-in-Picture"; };
             command  = "floating enable, sticky enable";
           }
+          # don't lock or turn off the screen during presentations
+          {
+            criteria = { app_id = "^(firefox|chromium.*|obsidian|org.pwmt.zathura|at.yrlf.wl_mirror)$"; };
+            command  = "inhibit_idle fullscreen";
+          }
           {
             criteria = { app_id = "thunar"; title = ".*(Progress|Confirm|Properties|Create|Rename|Conflict|File Operation).*"; };
             command  = "floating enable";
@@ -190,6 +195,9 @@ in
         "Ctrl+Print"         = ''exec grim - | wl-copy'';
         "Shift+Print"        = ''exec bash -c 'grim -g "$(slurp)" - | tee >(wl-copy) | satty --filename -' '';
         "${mod}+Shift+Print" = ''exec grim - | satty --filename -'';
+
+        # Show the laptop screen on the external monitor too
+        "${mod}+m"           = "exec ${scripts_path}/screen_mirror_toggle.sh";
 
         # Screen Recording
         "${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";

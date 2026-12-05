@@ -5,8 +5,17 @@ let
   # from a single script, then go back to the workspaces that were on screen
   # (focused one last). This also runs on every sway reload.
   placeWorkspaces = places: "${pkgs.writeShellScript "place-workspaces" ''
+    # stop mirroring (mod+m) when the screens change
+    ${pkgs.sway}/bin/swaymsg -q '[app_id="at.yrlf.wl_mirror"] kill' 2> /dev/null
+
+    # put the other screens right below the HDMI one, whatever its resolution
+    below=$(${pkgs.sway}/bin/swaymsg -t get_outputs | ${pkgs.jq}/bin/jq -r '
+      map(select(.active)) | (.[] | select(.name == "HDMI-A-1") | .rect.height) as $height
+      | map(select(.name != "HDMI-A-1") | "output \(.name) position \(.rect.x) \($height)") | join("; ")')
+    [ -z "$below" ] || ${pkgs.sway}/bin/swaymsg "$below"
+
     restore=$(${pkgs.sway}/bin/swaymsg -t get_workspaces | ${pkgs.jq}/bin/jq -r '
-      map(select(.focused or (.visible and (.focus | length > 0)))) | sort_by(.focused)
+      map(select(.name != "mirror" and (.focused or (.visible and (.focus | length > 0))))) | sort_by(.focused)
       | map("focus output \(.output); workspace --no-auto-back-and-forth \"\(.name)\"") | join("; ")')
 
     ${lib.concatMapStringsSep "\n" ({ workspace, output }:
