@@ -31,65 +31,46 @@ let
     echo "''${words[*]}"
   '';
 
+  # cmus: "Artist - Title" (or what is known of it), hidden when stopped or not running
   cmusNowPlaying = pkgs.writeShellScript "waybar-cmus" ''
-    info=$(${pkgs.cmus}/bin/cmus-remote -Q 2>/dev/null)
+    # time limit, so a frozen cmus can't freeze the module
+    info=$(${pkgs.coreutils}/bin/timeout 2 ${pkgs.cmus}/bin/cmus-remote -Q 2> /dev/null)
 
-    if [ -z "$info" ]; then
-      ${pkgs.jq}/bin/jq -n -c '{text: "", tooltip: "Not running", class: "stopped"}'
-      exit 0
-    fi
-
-    # Bash parsing
-    status="" artist="" title="" file="" stream=""
-    
+    status="" file="" stream="" artist="" albumartist="" title=""
     while IFS= read -r line; do
       case "$line" in
-        status\ *) status="''${line#status }" ;;
-        tag\ artist\ *) artist="''${line#tag artist }" ;;
-        tag\ title\ *) title="''${line#tag title }" ;;
-        file\ *) file="''${line#file }" ;;
-        stream\ *) stream="''${line#stream }" ;;
+        "status "*)          status="''${line#status }" ;;
+        "file "*)            file="''${line#file }" ;;
+        "stream "*)          stream="''${line#stream }" ;;
+        "tag artist "*)      artist="''${line#tag artist }" ;;
+        "tag albumartist "*) albumartist="''${line#tag albumartist }" ;;
+        "tag title "*)       title="''${line#tag title }" ;;
       esac
     done <<< "$info"
 
-    if [ "$status" = "stopped" ]; then
-      ${pkgs.jq}/bin/jq -n -c '{text: "", tooltip: "Stopped", class: "stopped"}'
-      exit 0
-    fi
-
-    # Fallbacks for Web Radio / Streams
-    if [ -z "$title" ] && [ -n "$stream" ]; then
-      title="$stream"
-    fi
-
-    # fallback logic
-    if [ -z "$artist" ] && [ -z "$title" ]; then
-      if [ -n "$file" ]; then
-        filename="''${file##*/}"     # strips the path
-        label="''${filename%.*}"     # strips the extension
-        artist="Unknown"
-        title="$label"
-      else
-        ${pkgs.jq}/bin/jq -n -c '{text: "", tooltip: "No media", class: "stopped"}'
-        exit 0
-      fi
-    else
-      [ -z "$artist" ] && artist="Unknown artist"
-      [ -z "$title" ]  && title="Unknown title"
-      label="$artist - $title"
-    fi
-
-    # JSON Generation
     ${pkgs.jq}/bin/jq -n -c \
-      --arg status "$status" \
-      --arg label "$label" \
-      --arg artist "$artist" \
-      --arg title "$title" \
-      '{
-        text: (if ($label | length) > 42 then ($label[0:39] + "...") else $label end),
-        tooltip: ($artist + " - " + $title),
-        class: (if $status == "playing" then "playing" else "paused" end)
-      }'
+      --arg status "$status" --arg file "$file" --arg stream "$stream" \
+      --arg artist "$artist" --arg albumartist "$albumartist" --arg title "$title" '
+      def clean: gsub("^\\s+|\\s+$"; "");
+      ($title | clean) as $title
+      | ($stream | clean) as $stream
+      | ([$artist, $albumartist] | map(clean) | map(select(. != "")) | first // "") as $artist
+      # the file name, for files without tags (and radio stations that send nothing)
+      | ($file | sub("/+$"; "") | split("/") | last // ""
+         | sub("\\.(mp3|flac|ogg|oga|opus|m4a|aac|alac|wav|wma|ape|wv|mpc|aiff?|mka|mp4|webm)$"; ""; "i")) as $name
+      | if $stream != "" then $stream   # radio: the station sends "Artist - Song" itself
+        elif $title != "" and $artist != "" then "\($artist) - \($title)"
+        elif $title != "" then $title
+        elif $artist != "" then $artist
+        else $name end
+      | . as $label
+      | if $status == "" or $status == "stopped" or $label == "" then
+          { text: "", class: "stopped" }
+        else
+          { text: (if ($label | length) > 42 then $label[0:39] + "..." else $label end),
+            tooltip: $label,
+            class: (if $status == "playing" then "playing" else "paused" end) }
+        end'
   '';
 
 in
