@@ -35,19 +35,19 @@
 
     extraPackages = [
       # Python
-      pkgs.pyright # type checking
-      pkgs.ruff    # fast formatting and linting
+      pkgs.pyright  # type checking
+      pkgs.ruff     # fast formatting and linting
       
       # JavaScript / TypeScript
       pkgs.typescript-language-server # auto-complete, go-to-definition
-      pkgs.typescript                              # required by typescript-language-server
-      pkgs.biome                                   # formatting and linting
+      pkgs.typescript                 # required by typescript-language-server
+      pkgs.biome                      # formatting and linting
 
-      pkgs.sqls    # auto-complete and SQL formatting
+      pkgs.sqls     # auto-complete and SQL formatting
 
       # Markdown tools
       pkgs.prettier # aligns tables and normalizes spacing
-      pkgs.marksman              # language server for headings and links
+      pkgs.marksman # language server for headings and links
     ];
 
     languages = {

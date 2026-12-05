@@ -40,7 +40,7 @@ in
 {
   home.packages = with pkgs; [
     pythonScriptsEnv
-    (tesseract.override { enableLanguages = [ "por" "eng" ]; }) # text recognition (copy text from screen, in mod+s)
+    (tesseract.override { enableLanguages = [ "por" "eng" ]; }) # text recognition (copy text from screen in mod+s)
 
     autenticacao-gov-plugin
     pcsc-tools
@@ -109,7 +109,7 @@ in
     ytfzf
     unstable.yt-dlp  # must stay current for YouTube
         
-    # Obsidian 1.15.1 crashes on Electron 44/45; its official release uses 43.
+    # obsidian 1.15.1 crashes on electron 44/45 (its official release uses 43?)
     (obsidian.override { electron = pkgs.electron_43; })
     sherlock
     exiftool
@@ -143,7 +143,7 @@ in
     assetfinder
     httprobe
     dnsx
-    (pkgs.lib.hiPrio httpx)  # ProjectDiscovery httpx; python env also ships a `httpx` CLI
+    # (pkgs.lib.hiPrio httpx)
     # gobuster
     # kiterunner
     openssl
@@ -155,6 +155,10 @@ in
     krita
     piper-tts
     chromium
+
+    kdePackages.kdenlive
+    kdePackages.breeze-icons # prevents missing toolbar icons on Sway
+    glaxnimate               # for animated callouts/arrows
   ];
 
   features.programs.cli.fastfetch = {

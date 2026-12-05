@@ -2,12 +2,10 @@
 
 # Encrypted backups of the home folder to the external drive "Elements".
 # They run when the drive is connected, and daily while it stays connected.
-#
-# The password is in ~/.config/restic/elements-password. Keep a copy somewhere
-# else: without it, the backups can't be opened.
-#
+# The password is in ~/.config/restic/elements-password
 # List backups:    restic-elements snapshots
 # Restore a file:  restic-elements restore latest --target ~/restored --include ~/vault/note.md
+
 let
   home   = config.home.homeDirectory;
   drive  = "/run/media/${config.home.username}/Elements";
@@ -66,7 +64,7 @@ in
     };
   };
 
-  # Remind me if there hasn't been a backup for two weeks
+  # remind me if there hasn't been a backup for two weeks
   systemd.user.services.backup-reminder = {
     Unit.Description = "Reminder to connect the backup drive";
     Service = {

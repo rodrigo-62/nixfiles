@@ -14,7 +14,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # prebuilt database for nix-index, which says which package has a missing command
+    # prebuilt database for nix-index - says which package has a missing command
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";

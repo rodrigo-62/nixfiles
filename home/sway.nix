@@ -231,7 +231,7 @@ in
         "${mod}+w" = "exec ${scripts_path}/wallpaper_select.sh ${wallpapers_path}";
 
         # launch scripts
-        "${mod}+s" = "exec ${scripts_path}/run.sh"; # also: calculator, copy text from screen, keyboard shortcuts
+        "${mod}+s" = "exec ${scripts_path}/run.sh";
 
         # clipboard 
         "${mod}+Shift+v" = "exec cliphist list | rofi -dmenu -p clipboard -config ~/.config/rofi/rofidmenu.rasi | cliphist decode | wl-copy";

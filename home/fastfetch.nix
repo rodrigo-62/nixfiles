@@ -24,7 +24,7 @@ in
           "break"
           { type = "wm"; key = "WM        "; keyColor = "green"; }
           { type = "wmtheme"; key = "├ wm theme"; keyColor = "green"; }
-	  { type = "theme"; key = "├ gtk     "; keyColor = "green"; }
+	        { type = "theme"; key = "├ gtk     "; keyColor = "green"; }
           { type = "icons"; key = "├ icons   "; keyColor = "green"; }
           { type = "cursor"; key = "├ cursor  "; keyColor = "green"; }
           { type = "terminal"; key = "├ terminal"; keyColor = "green"; }

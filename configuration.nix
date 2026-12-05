@@ -17,7 +17,6 @@
   networking.hostName              = "nixos";
   networking.networkmanager.enable = true;
 
-  # defines EDUROAM_IDENTITY and EDUROAM_PASSWORD; kept out of the repo (root-owned, mode 600)
   networking.networkmanager.ensureProfiles.environmentFiles = [ "/etc/nixos/eduroam.env" ];
   networking.networkmanager.ensureProfiles.profiles.eduroam = {
     connection = {
@@ -73,7 +72,7 @@
   # Nix
   nixpkgs.config.allowUnfree         = true;
   programs.nh = {
-    enable = true;                             # rebuilds that list what changed (see the nrs aliases)
+    enable = true;  # (see the nrs aliases)
     flake  = "/home/parrhasius/.nixfiles";
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -118,7 +117,7 @@
   programs.dconf.enable = true;
   services.gnome.evolution-data-server.enable = true;
   services.gnome.gnome-keyring.enable = true;  # password storage and graphical GPG prompts
-  services.gnome.gcr-ssh-agent.enable = false; # home-manager already runs ssh-agent
+  services.gnome.gcr-ssh-agent.enable = false; # (home-manager already runs ssh-agent)
 
   programs.localsend.enable = true;
 
@@ -165,15 +164,14 @@
   hardware.enableAllFirmware = true;
   services.pulseaudio.enable = false;
 
-  # Battery: TLP saves power when unplugged, and stops charging at 90% to slow down wear
-  # (to charge fully, for example before a trip: sudo tlp fullcharge)
+  # Battery
+  # (to charge fully: sudo tlp fullcharge)
   services.tlp = {
     enable = true;
     settings = {
       START_CHARGE_THRESH_BAT0 = 80;
       STOP_CHARGE_THRESH_BAT0  = 90;
 
-      # leave these as they were: no USB sleep, no pops from the sound card, quiet fans
       USB_AUTOSUSPEND         = 0;
       SOUND_POWER_SAVE_ON_AC  = 10;
       SOUND_POWER_SAVE_ON_BAT = 10;
@@ -182,7 +180,7 @@
     };
   };
 
-  services.fwupd.enable = true; # firmware and BIOS updates: fwupdmgr refresh, then fwupdmgr update
+  services.fwupd.enable = true; # firmware and BIOS updates: fwupdmgr refresh, fwupdmgr update
 
   # Tablet
   hardware.opentabletdriver.enable = true;
@@ -201,12 +199,13 @@
     extraPackages = with pkgs; [
       intel-media-driver # driver for 11th Gen (iHD)
       libvdpau-va-gl     # translation layer
+      vpl-gpu-rt         # Intel QuickSync / Video Processing Library
     ];
   };
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME  = "iHD";
-    # set here rather than in home-manager so sway and the apps it launches see them
+    # (set here rather than in home-manager so sway and the apps it launches see them)
     EDITOR             = "hx";
     NIXOS_OZONE_WL     = "1";
     MOZ_ENABLE_WAYLAND = "1";
@@ -229,7 +228,7 @@
         "default.clock.rate" = 44100;
         "default.clock.allowed-rates" = [ 44100 48000 ];
         "default.clock.quantum" = 128;
-        "default.clock.max-quantum" = 128; # caps Chromium's 1024-frame input request (raise to 256 if it starts crackling)
+        "default.clock.max-quantum" = 256; # caps Chromium's 1024-frame input request (raise to 256 if it starts crackling)
       };
     };
     wireplumber.enable = true;

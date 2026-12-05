@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 
-# Monitors, the drawing tablet, and which workspace goes on which screen
+# Monitors, drawing tablet, and which workspace goes on which screen
 let
   # kanshi runs separate exec entries in no fixed order, so place workspaces
   # from a single script, then go back to the workspaces that were on screen
