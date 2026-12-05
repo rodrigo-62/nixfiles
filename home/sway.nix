@@ -195,16 +195,12 @@ in
         "Ctrl+Print"         = ''exec grim - | wl-copy'';
         "Shift+Print"        = ''exec bash -c 'grim -g "$(slurp)" - | tee >(wl-copy) | satty --filename -' '';
         "${mod}+Shift+Print" = ''exec grim - | satty --filename -'';
-        "${mod}+Print"       = "exec ${scripts_path}/screen_text.sh"; # copy the text in an area
 
         # Show the laptop screen on the external monitor too
         "${mod}+m"           = "exec ${scripts_path}/screen_mirror_toggle.sh";
 
         # Pause notifications (critical ones still show)
         "${mod}+n" = ''exec makoctl mode -t do-not-disturb && swayosd-client --custom-message "$(makoctl mode | grep -q do-not-disturb && echo Notifications paused || echo Notifications on)"'';
-
-        # Calculator (Enter copies the result)
-        "${mod}+c" = ''exec rofi -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy"'';
 
         # Screen Recording
         "${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";
@@ -235,7 +231,7 @@ in
         "${mod}+w" = "exec ${scripts_path}/wallpaper_select.sh ${wallpapers_path}";
 
         # launch scripts
-        "${mod}+s" = "exec ${scripts_path}/run.sh"; # also lists the keyboard shortcuts
+        "${mod}+s" = "exec ${scripts_path}/run.sh"; # also: calculator, copy text from screen, keyboard shortcuts
 
         # clipboard 
         "${mod}+Shift+v" = "exec cliphist list | rofi -dmenu -p clipboard -config ~/.config/rofi/rofidmenu.rasi | cliphist decode | wl-copy";
@@ -293,7 +289,11 @@ in
       layer_effects "waybar" blur enable
       layer_effects "rofi" blur enable
       layer_effects "rofi" corner_radius 8
-      layer_effects "mako" blur enable
+      layer_effects "notifications" {
+        blur enable;
+        blur_ignore_transparent enable;
+        corner_radius 4;
+      }
     '';
   };
 

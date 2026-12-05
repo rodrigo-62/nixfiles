@@ -10,7 +10,7 @@ declare -a ALLOWED=(
 )
 
 # Build menu from the whitelist, without the base folder
-MENU=$(printf "%s\n" "${ALLOWED[@]}" | sed "s|$BASE_DIR/||"; echo "keybindings")
+MENU=$(printf "%s\n" "${ALLOWED[@]}" | sed "s|$BASE_DIR/||"; printf "%s\n" calculator "copy text from screen" keybindings)
 
 SEL=$(echo "$MENU" | rofi -dmenu -i -p "Run Script" \
     -theme-str 'window { width: 30%; padding: 15px; }' \
@@ -18,7 +18,17 @@ SEL=$(echo "$MENU" | rofi -dmenu -i -p "Run Script" \
 
 [ -z "$SEL" ] && exit 0
 
-# Not a script: list the keyboard shortcuts from the sway config (searchable)
+# Calculator (Enter copies the result)
+if [ "$SEL" = "calculator" ]; then
+    exec rofi -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy"
+fi
+
+# Select an area of the screen and copy the text in it
+if [ "$SEL" = "copy text from screen" ]; then
+    exec "$(dirname "$(realpath "$0")")/screen_text.sh"
+fi
+
+# List the keyboard shortcuts from the sway config (searchable)
 if [ "$SEL" = "keybindings" ]; then
     sed -n 's/^bindsym //p' "$HOME/.config/sway/config" |
         sed -E 's#/nix/store/[^/ ]+/(bin/)?##g; s/^Mod4\+/Super+/; s/^Mod1\+/Alt+/' |
