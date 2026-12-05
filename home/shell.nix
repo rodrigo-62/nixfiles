@@ -55,10 +55,10 @@
       # ll  = "eza -lah --icons --git";
       # cat = "bat";
 
-      nrs   = "nh os switch";              # rebuild
-      nrsu  = "nh os switch -U nixpkgs";   # update nixpkgs, then rebuild
-      nrsua = "nh os switch -u";           # update everything, then rebuild
-      nrst  = "nh os switch -t -L";        # rebuild, with full error traces and build logs
+      nrs   = "nh os switch ~/.nixfiles";              # rebuild
+      nrsu  = "nh os switch ~/.nixfiles -U nixpkgs";   # update nixpkgs, then rebuild
+      nrsua = "nh os switch ~/.nixfiles -u";           # update everything, then rebuild
+      nrst  = "nh os switch ~/.nixfiles -t -L";        # rebuild, with full error traces and build logs
 
       nsv  = "nix-store --verify --check-contents";
       nso = "nix-store --optimise";
