@@ -155,6 +155,7 @@ in
     krita
     piper-tts
     chromium
+    audacity
 
     kdePackages.kdenlive
     kdePackages.breeze-icons # prevents missing toolbar icons on Sway
