@@ -47,6 +47,12 @@
     };
   };
 
+  # The login password unlocks the keyring, but it quits after two minutes unless this finishes starting it
+  services.gnome-keyring = {
+    enable = true;
+    components = [ "secrets" ];
+  };
+
   services.udiskie = {
     enable = true;
     tray = "never";

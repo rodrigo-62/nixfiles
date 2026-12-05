@@ -10,14 +10,12 @@
   boot.kernelParams = [ "i915.enable_psr=0" "i915.enable_dc=0" ];
   boot.extraModprobeConfig = ''
     options btusb enable_autosuspend=n
-    options iwlwifi bt_coex_active=0
   '';
   boot.kernelModules = [ "uinput" ];
 
   # Networking
-  networking.hostName                   = "nixos";
-  networking.networkmanager.enable      = true;
-  networking.firewall.trustedInterfaces = [ "virbr0" "virbr1" "virbr2" ];
+  networking.hostName              = "nixos";
+  networking.networkmanager.enable = true;
 
   # defines EDUROAM_IDENTITY and EDUROAM_PASSWORD; kept out of the repo (root-owned, mode 600)
   networking.networkmanager.ensureProfiles.environmentFiles = [ "/etc/nixos/eduroam.env" ];
@@ -68,7 +66,7 @@
   users.users.parrhasius = {
     isNormalUser = true;
     description  = "Parrhasius";
-    extraGroups  = [ "networkmanager" "wheel" "wireshark" "libvirtd" "dialout" "kvm" "audio" "uinput" "vboxusers" ];
+    extraGroups  = [ "networkmanager" "wheel" "wireshark" "dialout" "kvm" "audio" "uinput" "vboxusers" ];
     shell        = pkgs.zsh;
   };
 
@@ -118,7 +116,6 @@
   services.gnome.gnome-keyring.enable = true;  # password storage and graphical GPG prompts
   services.gnome.gcr-ssh-agent.enable = false; # home-manager already runs ssh-agent
 
-  programs.firejail.enable = true;
   programs.localsend.enable = true;
 
   programs.thunar = {
@@ -163,6 +160,25 @@
   # Hardware
   hardware.enableAllFirmware = true;
   services.pulseaudio.enable = false;
+
+  # Battery: TLP saves power when unplugged, and stops charging at 90% to slow down wear
+  # (to charge fully, for example before a trip: sudo tlp fullcharge)
+  services.tlp = {
+    enable = true;
+    settings = {
+      START_CHARGE_THRESH_BAT0 = 80;
+      STOP_CHARGE_THRESH_BAT0  = 90;
+
+      # leave these as they were: no USB sleep, no pops from the sound card, quiet fans
+      USB_AUTOSUSPEND         = 0;
+      SOUND_POWER_SAVE_ON_AC  = 10;
+      SOUND_POWER_SAVE_ON_BAT = 10;
+      PLATFORM_PROFILE_ON_AC  = "cool";
+      PLATFORM_PROFILE_ON_BAT = "cool";
+    };
+  };
+
+  services.fwupd.enable = true; # firmware and BIOS updates: fwupdmgr refresh, then fwupdmgr update
 
   # Tablet
   hardware.opentabletdriver.enable = true;
@@ -253,9 +269,6 @@
   
   programs.nix-ld.enable = true; # so that pre-compiled Python binaries can run
   
-  virtualisation.libvirtd.enable = true;
-  programs.virt-manager.enable = true; 
-
   virtualisation.virtualbox.host.enable = true;
 
   # Sway (actual config is in home.nix)

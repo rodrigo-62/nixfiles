@@ -225,7 +225,6 @@ in
         # "XF86MonBrightnessDown" = "exec brightnessctl set 2%-";
 
         # Wallpaper swap
-        # "${mod}+Shift+w" = "exec /etc/nixos/home/scripts/wallpaper_swap.sh";
         "${mod}+w" = "exec ${scripts_path}/wallpaper_select.sh ${wallpapers_path}";
 
         # launch scripts
@@ -260,8 +259,8 @@ in
           command = ''
             swayidle -w \
               timeout 300  'swaylock' \
-              timeout 600  'swaymsg "output * dpms off"' \
-              resume       'swaymsg "output * dpms on"' \
+              timeout 600  'swaymsg "output * power off"' \
+              resume       'swaymsg "output * power on"' \
               before-sleep 'swaylock'
           '';
         }

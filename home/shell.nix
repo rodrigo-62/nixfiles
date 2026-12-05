@@ -83,16 +83,13 @@
       plugins = [
         "git"
         "sudo"
-        "docker"
         "last-working-dir"
         "genpass"
         "copypath"
         "copyfile"
         "colored-man-pages"
         "web-search"
-        "tldr"
         "safe-paste"
-        "pass"
       ];
     };
   };
