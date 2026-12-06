@@ -180,8 +180,8 @@
       SOUND_POWER_SAVE_ON_AC  = 10;
       SOUND_POWER_SAVE_ON_BAT = 10;
 
-      PLATFORM_PROFILE_ON_AC  = "balanced";
-      PLATFORM_PROFILE_ON_BAT = "balanced";
+      PLATFORM_PROFILE_ON_AC  = "quiet";
+      PLATFORM_PROFILE_ON_BAT = "quiet";
 
       # 70% (~3.4 GHz) on AC, 60% (~2.9 GHz) on battery
       CPU_BOOST_ON_AC         = 1;
