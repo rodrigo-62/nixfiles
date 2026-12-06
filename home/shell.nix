@@ -73,6 +73,10 @@
       zathura = "zathura-sandbox";
 
       conf = "cd ~/.nixfiles && ls";
+
+      perfon   = "echo performance | sudo tee /sys/firmware/acpi/platform_profile >/dev/null && echo \"profile: performance (45W)\"";
+      perfoff  = "echo quiet | sudo tee /sys/firmware/acpi/platform_profile >/dev/null && echo \"profile: quiet (25W)\"";
+      perfstat = "echo \"profile: $(cat /sys/firmware/acpi/platform_profile) | max_perf: $(cat /sys/devices/system/cpu/intel_pstate/max_perf_pct)%\"";
     };
 
     plugins = [
