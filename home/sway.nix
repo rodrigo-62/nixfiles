@@ -259,13 +259,16 @@ in
         { command = "mako"; }
         # { command = "swaybg -i ${wallpaper} -m fill"; always = true; }
         {
-          command = ''
-            swayidle -w \
-              timeout 300  'swaylock' \
-              timeout 600  'swaymsg "output * power off"' \
-              resume       'swaymsg "output * power on"' \
-              before-sleep 'swaylock'
-          '';
+          {
+            command = ''
+              swayidle -w \
+                timeout 300  'swaylock' \
+                timeout 600  'swaymsg "output * power off"' \
+                resume       'swaymsg "output * enable; output * power on"; sleep 1; systemctl --user restart kanshi' \
+                before-sleep 'swaylock' \
+                after-resume 'sleep 1; swaymsg "output * enable; output * power on"; sleep 1; systemctl --user restart kanshi'
+              '';
+          }
         }
         { command = "swaymsg workspace 1"; }
         { command = "awww-daemon"; }
