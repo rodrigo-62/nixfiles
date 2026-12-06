@@ -156,7 +156,7 @@ in
     piper-tts
     chromium
     audacity
-    zotero
+    pandoc
 
     kdePackages.kdenlive
     kdePackages.breeze-icons # prevents missing toolbar icons on Sway
