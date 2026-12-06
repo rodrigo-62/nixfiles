@@ -24,6 +24,7 @@ in
       modifier = "Mod4";
       terminal = "foot";
       menu = "rofi -show drun -config ~/.config/rofi/rofidmenu.rasi";
+      focus.newWindow = "focus";
 
       fonts = {
         names = [ "DM Sans" "Inter" "FiraCode Nerd Font" ];
