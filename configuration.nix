@@ -180,16 +180,19 @@
       SOUND_POWER_SAVE_ON_AC  = 10;
       SOUND_POWER_SAVE_ON_BAT = 10;
 
-      PLATFORM_PROFILE_ON_AC  = "quiet";
-      PLATFORM_PROFILE_ON_BAT = "quiet";
+      PLATFORM_PROFILE_ON_AC  = "balanced";
+      PLATFORM_PROFILE_ON_BAT = "balanced";
 
-      # disable turbo boost 
-      CPU_BOOST_ON_AC         = 0;
-      CPU_BOOST_ON_BAT        = 0;
-      CPU_HWP_DYN_BOOST_ON_AC = 0;
+      # 70% (~3.4 GHz) on AC, 60% (~2.9 GHz) on battery
+      CPU_BOOST_ON_AC         = 1;
+      CPU_MAX_PERF_ON_AC      = 70;
+      CPU_BOOST_ON_BAT        = 1;
+      CPU_MAX_PERF_ON_BAT     = 60;
+
+      # prevent transient boost spikes
+      CPU_HWP_DYN_BOOST_ON_AC  = 0;
       CPU_HWP_DYN_BOOST_ON_BAT = 0;
 
-      # keep clocks conservative under intel_pstate
       CPU_SCALING_GOVERNOR_ON_AC  = "powersave";
       CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
       CPU_ENERGY_PERF_POLICY_ON_AC  = "balance_power";
