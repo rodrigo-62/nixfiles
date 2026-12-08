@@ -161,6 +161,8 @@ in
     kdePackages.kdenlive
     kdePackages.breeze-icons # prevents missing toolbar icons on Sway
     glaxnimate               # for animated callouts/arrows
+
+    onlyoffice-desktopeditors
   ];
 
   features.programs.cli.fastfetch = {
