@@ -239,28 +239,31 @@
   services.upower.enable = true; # battery level for WirePlumber etc.
 
   services.pipewire = {
-    enable             = true;
-    alsa.enable        = true;
-    alsa.support32Bit  = true;
-    pulse.enable       = true;
+    enable            = true;
+    alsa.enable       = true;
+    alsa.support32Bit = true;
+    pulse.enable      = true;
+
     extraConfig.pipewire."10-clock-rate" = {
       "context.properties" = {
-        "default.clock.rate" = 44100;
+        "default.clock.rate"          = 44100;
         "default.clock.allowed-rates" = [ 44100 48000 ];
-        "default.clock.quantum" = 128;
-        "default.clock.max-quantum" = 256; # caps Chromium's 1024-frame input request (raise to 256 if it starts crackling)
+        "default.clock.quantum"       = 1024;
+        "default.clock.max-quantum"   = 2048;
       };
     };
+
     wireplumber.enable = true;
     wireplumber.extraConfig = {
-      "10-disable-hfp" = {
+      "10-bluez" = {
         "wireplumber.settings" = {
           "bluetooth.autoswitch-to-headset-profile" = false;
         };
         "monitor.bluez.properties" = {
-          "bluez5.roles"         = [ "a2dp_sink" "a2dp_source" ];
-          "bluez5.codecs"        = [ "sbc" ];
-          "bluez5.enable-sbc-xq" = true;
+          "bluez5.codecs"             = [ "ldac" "aac" "sbc_xq" "sbc" ];
+          "bluez5.enable-sbc-xq"      = true;
+          "bluez5.enable-hw-volume"   = true;
+          "bluez5.dummy-avrcp-player" = true;
         };
       };
     };
