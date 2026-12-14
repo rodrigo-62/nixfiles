@@ -110,7 +110,8 @@ in
     unstable.yt-dlp  # must stay current for YouTube
         
     # obsidian 1.15.1 crashes on electron 44/45 (its official release uses 43?)
-    (obsidian.override { electron = pkgs.electron_43; })
+    # (obsidian.override { electron = pkgs.electron_43; })
+    obsidian
     sherlock
     exiftool
     mat2
