@@ -33,6 +33,7 @@ in
 
         "${home}/.local/share/Trash"
         "${home}/.local/share/waydroid" # belongs to Android, not readable
+        "${home}/.gvfs"
       ];
       extraBackupArgs = [ "--one-file-system" ];
 
