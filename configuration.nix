@@ -102,6 +102,8 @@
     nerd-fonts.meslo-lg
     noto-fonts
     noto-fonts-color-emoji
+    corefonts     # Courier New, Georgia, Arial, Times New Roman, etc.
+    eb-garamond   # Garamond
   ];
 
   fonts.fontconfig.defaultFonts = {
