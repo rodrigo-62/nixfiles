@@ -164,6 +164,7 @@ in
     glaxnimate               # for animated callouts/arrows
 
     onlyoffice-desktopeditors
+    tor-browser
   ];
 
   features.programs.cli.fastfetch = {
