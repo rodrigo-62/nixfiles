@@ -114,7 +114,7 @@ in
     obsidian
     sherlock
     exiftool
-    mat2
+    # mat2
 
     proton-vpn
     firefox
