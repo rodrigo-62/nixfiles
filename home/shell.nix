@@ -1,10 +1,10 @@
 { pkgs, lib, inputs, ... }:
 
 {
-  imports = [ inputs.nix-index-database.homeModules.nix-index ];
+  # imports = [ inputs.nix-index-database.homeModules.nix-index ];
 
   # typing a missing command says which package has it
-  programs.nix-index.enable = true;
+  # programs.nix-index.enable = true;
 
   home.file.".p10k.zsh".source = ./.p10k.zsh;
 
