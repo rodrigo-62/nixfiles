@@ -114,6 +114,8 @@
   # programs & system packages
   environment.systemPackages = with pkgs; [
     wget
+    smartmontools
+    nvme-cli
   ];
 
   programs.dconf.enable = true;
@@ -278,6 +280,12 @@
 
   services.udisks2.enable = true;
   services.flatpak.enable = true;
+
+  services.smartd = {
+    enable = true;
+    autodetect = true;
+  };
+
 
   services.tor = {
     enable = true;

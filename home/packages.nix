@@ -165,8 +165,6 @@ in
 
     onlyoffice-desktopeditors
     tor-browser
-    smartmontools
-    nvme-cli
   ];
 
   features.programs.cli.fastfetch = {
