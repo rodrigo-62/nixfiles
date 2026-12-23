@@ -96,4 +96,9 @@
     longitude = "-8.63";
   };
 
+  services.smartd = {
+    enable = true;
+    autodetect = true;
+  };
+
 }
