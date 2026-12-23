@@ -300,6 +300,7 @@
   programs.wireshark.package = pkgs.wireshark;
 
   virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
   
   # virtualisation.docker.enable = true;
   # virtualisation.docker.package = pkgs.docker;
