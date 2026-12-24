@@ -165,6 +165,7 @@ in
 
     onlyoffice-desktopeditors
     tor-browser
+    opentimestamps-client
   ];
 
   features.programs.cli.fastfetch = {
