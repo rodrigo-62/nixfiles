@@ -16,6 +16,7 @@
   # Networking
   networking.hostName              = "nixos";
   networking.networkmanager.enable = true;
+  networking.networkmanager.wifi.powersave = false;
 
   networking.networkmanager.ensureProfiles.environmentFiles = [ "/etc/nixos/eduroam.env" ];
   networking.networkmanager.ensureProfiles.profiles.eduroam = {
@@ -274,9 +275,9 @@
     };
   };
 
-  services.tailscale = {
-    enable = true;
-  };
+  # services.tailscale = {
+  #   enable = true;
+  # };
 
   services.udisks2.enable = true;
   services.flatpak.enable = true;
