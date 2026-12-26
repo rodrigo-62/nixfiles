@@ -29,6 +29,7 @@ in
         "${home}/.config/**/Cache"
         "${home}/.config/**/Code Cache"
         "${home}/.config/**/GPUCache"
+        "${home}/Videos/recordings"
         "node_modules"
 
         "${home}/.local/share/Trash"

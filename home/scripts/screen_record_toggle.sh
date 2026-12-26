@@ -1,14 +1,61 @@
 #!/usr/bin/env bash
 
-# wl-screenrec is running
-if pgrep -x "wl-screenrec" > /dev/null; then
-    # send the interrupt signal to stop and save
-    pkill -SIGINT wl-screenrec
-    notify-send "Screen Recording" "Recording stopped. Saved to ~/Videos."
+# Toggle: run once to start recording, again to stop and name the file.
+#   no argument  records the whole screen
+#   area         records a selected rectangle
+# (pgrep -f because the process name is too long for pgrep -x)
+PATTERN="gpu-screen-recorder -w"
+DIR=~/Videos/recordings
+
+# Runs inside the small terminal window opened after recording
+if [ "$1" = "--rename" ]; then
+    file=$2
+    old=$(basename "$file" .mkv)
+    echo "Enter saves. Ctrl+U clears the line."
+    while read -e -r -i "$old" -p "Name: " name; do
+        name=${name%.mkv}
+        name=${name//\//-}   # no slashes in file names
+        new="$DIR/$name.mkv"
+        [ -z "$name" ] || [ "$new" = "$file" ] && break   # keep the old name
+        if [ -e "$new" ]; then
+            echo "That name is taken."
+            continue
+        fi
+        mv "$file" "$new"
+        break
+    done
+    exit
+fi
+
+if pgrep -f "$PATTERN" > /dev/null; then
+    # the instance that started the recording takes it from here
+    pkill -SIGINT -f "$PATTERN"
 else
-    # prompt for selection and start recording
-    notify-send "Screen Recording" "Select an area to start recording..."
-    AREA=$(slurp) || exit 0 # selection cancelled
-    mkdir -p ~/Videos
-    wl-screenrec --audio -g "$AREA" -f ~/Videos/recording_$(date +'%Y-%m-%d_%H-%M-%S').mp4
+    if [ "$1" = "area" ]; then
+        # drag to select; Escape cancels
+        region=$(slurp -f "%wx%h+%x+%y") || exit 0
+        capture=(-w region -region "$region")
+        bitrate=2000
+    else
+        capture=(-w screen)
+        bitrate=4000
+    fi
+
+    mkdir -p "$DIR"
+    FILE="$DIR/recording_$(date +'%Y-%m-%d_%H-%M-%S').mkv"
+    notify-send -t 2000 "Screen Recording" "Recording started."
+
+    # -q is the video bitrate in kbps (4000 is about 1.8 GB per hour)
+    # keep "${capture[@]}" first: PATTERN relies on -w following the name
+    gpu-screen-recorder "${capture[@]}" -f 30 \
+        -k hevc -bm cbr -q "$bitrate" \
+        -a "default_output|default_input" \
+        -o "$FILE" \
+        || notify-send "Screen Recording" "The recorder exited with an error."
+
+    # ask for a name only if something was saved
+    if [ -s "$FILE" ]; then
+        foot --app-id=rename-recording --window-size-chars=60x6 \
+            bash "$0" --rename "$FILE"
+    fi
 fi

@@ -61,6 +61,10 @@ in
             criteria = { app_id = "thunar"; title = ".*(Progress|Confirm|Properties|Create|Rename|Conflict|File Operation).*"; };
             command  = "floating enable";
           }
+          {
+            criteria = { app_id = "rename-recording"; };
+            command  = "floating enable, resize set 900 220, move position center";
+          }
         ];
       };
       floating = { border = 1; titlebar = false; };
@@ -205,6 +209,7 @@ in
 
         # Screen Recording
         "${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";
+        "${mod}+Ctrl+r"      = "exec ${scripts_path}/screen_record_toggle.sh area";
  
         # Volume
         "XF86AudioRaiseVolume"  = "exec swayosd-client --output-volume raise";
