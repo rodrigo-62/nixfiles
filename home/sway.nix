@@ -210,6 +210,7 @@ in
         # Screen Recording
         "${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";
         "${mod}+Ctrl+r"      = "exec ${scripts_path}/screen_record_toggle.sh area";
+        "${mod}+Mod1+r"      = "exec ${scripts_path}/screen_record_toggle.sh pause";
  
         # Volume
         "XF86AudioRaiseVolume"  = "exec swayosd-client --output-volume raise";

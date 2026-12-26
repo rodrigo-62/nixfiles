@@ -3,9 +3,12 @@
 # Toggle: run once to start recording, again to stop and name the file.
 #   no argument  records the whole screen
 #   area         records a selected rectangle
+#   pause        pauses or resumes the recording and the video
 # (pgrep -f because the process name is too long for pgrep -x)
 PATTERN="gpu-screen-recorder -w"
 DIR=~/Videos/recordings
+# exists while paused; lists the players to resume
+PAUSED="${XDG_RUNTIME_DIR:-/tmp}/screen-record-paused"
 
 # Runs inside the small terminal window opened after recording
 if [ "$1" = "--rename" ]; then
@@ -27,6 +30,26 @@ if [ "$1" = "--rename" ]; then
     exit
 fi
 
+if [ "$1" = "pause" ]; then
+    pgrep -f "$PATTERN" > /dev/null || exit 0   # nothing is recording
+    pkill -SIGUSR2 -f "$PATTERN"                # pauses or resumes
+    if [ -f "$PAUSED" ]; then
+        while read -r player; do
+            playerctl -p "$player" play
+        done < "$PAUSED"
+        rm "$PAUSED"
+    else
+        # remember what was playing, so only that gets resumed
+        playerctl -a -f '{{playerInstance}} {{status}}' status 2>/dev/null |
+            awk '$2 == "Playing" {print $1}' > "$PAUSED"
+        while read -r player; do
+            playerctl -p "$player" pause
+        done < "$PAUSED"
+        notify-send -t 1500 "Screen Recording" "Paused."
+    fi
+    exit
+fi
+
 if pgrep -f "$PATTERN" > /dev/null; then
     # the instance that started the recording takes it from here
     pkill -SIGINT -f "$PATTERN"
@@ -41,6 +64,7 @@ else
         bitrate=4000
     fi
 
+    rm -f "$PAUSED"   # left over if the last recording was stopped while paused
     mkdir -p "$DIR"
     FILE="$DIR/recording_$(date +'%Y-%m-%d_%H-%M-%S').mkv"
     notify-send -t 2000 "Screen Recording" "Recording started."
