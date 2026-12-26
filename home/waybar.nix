@@ -26,7 +26,9 @@ let
   # "rec" while recording the screen (mod+Shift+r), "mirror" while mirroring (mod+m)
   activityStatus = pkgs.writeShellScript "waybar-activity" ''
     words=()
-    ${pkgs.procps}/bin/pgrep -x wl-screenrec > /dev/null && words+=(rec)
+    if ${pkgs.procps}/bin/pgrep -f "^[^ ]*gpu-screen-recorder -w" > /dev/null; then
+      [ -f "$XDG_RUNTIME_DIR/screen-record-paused" ] && words+=(paused) || words+=(rec)
+    fi
     ${pkgs.procps}/bin/pgrep -x wl-mirror > /dev/null && words+=(mirror)
     echo "''${words[*]}"
   '';
@@ -171,7 +173,13 @@ in
 
         modules-left   = [ "sway/workspaces" ];
         modules-center = [];
-        modules-right  = [ "clock" ];
+        modules-right = [ "custom/activity" "clock" ];
+
+        "custom/activity" = {
+          exec     = "${activityStatus}";
+          interval = 2;
+          tooltip  = false;
+        };
 
         "sway/workspaces" = {
           disable-scroll = true;

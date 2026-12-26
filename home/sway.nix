@@ -208,9 +208,9 @@ in
         "${mod}+n" = ''exec makoctl mode -t do-not-disturb && swayosd-client --custom-message "$(makoctl mode | grep -q do-not-disturb && echo Notifications paused || echo Notifications on)"'';
 
         # Screen Recording
-        "${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";
-        "${mod}+Ctrl+r"      = "exec ${scripts_path}/screen_record_toggle.sh area";
-        "${mod}+Mod1+r"      = "exec ${scripts_path}/screen_record_toggle.sh pause";
+        "--no-repeat ${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";
+        "--no-repeat ${mod}+Ctrl+r"      = "exec ${scripts_path}/screen_record_toggle.sh area";
+        "--no-repeat ${mod}+Mod1+r"      = "exec ${scripts_path}/screen_record_toggle.sh pause";
  
         # Volume
         "XF86AudioRaiseVolume"  = "exec swayosd-client --output-volume raise";
@@ -268,9 +268,9 @@ in
         {
           command = ''
             swayidle -w \
-              timeout 300  'swaylock' \
-              timeout 600  'swaymsg "output * power off"' \
-              resume       'swaymsg "output * enable; output * power on"; sleep 1; systemctl --user restart kanshi' \
+              timeout 300  'pgrep -f "^[^ ]*gpu-screen-recorder -w" || swaylock' \
+              timeout 600  'pgrep -f "^[^ ]*gpu-screen-recorder -w" || swaymsg "output * power off"' \
+              resume       'pgrep -f "^[^ ]*gpu-screen-recorder -w" || { swaymsg "output * enable; output * power on"; sleep 1; systemctl --user restart kanshi; }' \
               before-sleep 'swaylock' \
               after-resume 'sleep 1; swaymsg "output * enable; output * power on"; sleep 1; systemctl --user restart kanshi'
           '';
