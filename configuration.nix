@@ -126,6 +126,8 @@
 
   programs.localsend.enable = true;
 
+  programs.gpu-screen-recorder.enable = true;
+
   programs.thunar = {
     enable = true;
     plugins = with pkgs; [
