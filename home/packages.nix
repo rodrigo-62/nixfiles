@@ -166,6 +166,7 @@ in
     onlyoffice-desktopeditors
     tor-browser
     opentimestamps-client
+    godot
   ];
 
   features.programs.cli.fastfetch = {
