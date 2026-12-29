@@ -167,6 +167,7 @@ in
     tor-browser
     opentimestamps-client
     godot
+    readest
   ];
 
   features.programs.cli.fastfetch = {

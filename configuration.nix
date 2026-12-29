@@ -289,6 +289,7 @@
     autodetect = true;
   };
 
+  services.speechd.enable = true;
 
   services.tor = {
     enable = true;
