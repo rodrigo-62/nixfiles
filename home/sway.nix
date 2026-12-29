@@ -208,9 +208,10 @@ in
         "${mod}+n" = ''exec makoctl mode -t do-not-disturb && swayosd-client --custom-message "$(makoctl mode | grep -q do-not-disturb && echo Notifications paused || echo Notifications on)"'';
 
         # Screen Recording
-        "--no-repeat ${mod}+Shift+r"     = "exec ${scripts_path}/screen_record_toggle.sh";
-        "--no-repeat ${mod}+Ctrl+r"      = "exec ${scripts_path}/screen_record_toggle.sh area";
-        "--no-repeat ${mod}+Mod1+r"      = "exec ${scripts_path}/screen_record_toggle.sh pause";
+        "--no-repeat ${mod}+Shift+r" = "exec ${scripts_path}/screen_record_toggle.sh";
+        "--no-repeat ${mod}+Ctrl+r"  = "exec ${scripts_path}/screen_record_toggle.sh area";
+        "--no-repeat ${mod}+Mod1+r"  = "exec ${scripts_path}/screen_record_toggle.sh pause";
+        "--no-repeat ${mod}+Shift+a" = "exec ${scripts_path}/screen_record_toggle.sh audio";
  
         # Volume
         "XF86AudioRaiseVolume"  = "exec swayosd-client --output-volume raise";
